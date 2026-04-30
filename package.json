@@ -1,0 +1,9 @@
+{
+  "name": "geoai-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diagnostico GEO real con backend ligero en Node.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
