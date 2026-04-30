@@ -391,6 +391,126 @@ function buildActionPlan(analysis) {
   };
 }
 
+function toTitleCase(text) {
+  return String(text || "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function cleanCandidate(text) {
+  return String(text || "")
+    .replace(/\s+/g, " ")
+    .replace(/[|>-]+/g, " ")
+    .trim();
+}
+
+function buildConcreteRecommendations(analysis) {
+  const { metadata, headings, schema, faq, trust, page, target, technical } = analysis;
+  const currentTitle = cleanCandidate(metadata.title);
+  const currentH1 = cleanCandidate(headings.h1[0] || "");
+  const baseTopic = currentH1 || currentTitle || target.domain.replace(/\./g, " ");
+  const titleBase = toTitleCase(baseTopic).slice(0, 46) || "Servicio principal";
+  const proposedTitle = `${titleBase} | Guia, FAQ y solucion`;
+  const proposedMeta = `Descubre ${baseTopic.toLowerCase()} con respuestas claras, preguntas frecuentes, pruebas de confianza y una estructura pensada para aparecer en buscadores con IA.`;
+  const proposedH1 = currentH1 || `Todo sobre ${baseTopic.toLowerCase()} explicado de forma clara`;
+  const faqQuestions = [
+    `Que ofrece exactamente ${target.domain}?`,
+    `Para quien es recomendable ${baseTopic.toLowerCase()}?`,
+    `Como funciona ${baseTopic.toLowerCase()} paso a paso?`,
+    `Que diferencia a ${target.domain} frente a otras opciones?`
+  ];
+  const faqAnswers = [
+    `${target.domain} ofrece una solucion orientada a resolver ${baseTopic.toLowerCase()} con una propuesta clara, una explicacion facil de entender y contenido preparado para responder dudas reales.`,
+    `${baseTopic} es recomendable para usuarios o empresas que buscan una solucion fiable, quieren entender rapidamente como funciona y necesitan confianza antes de tomar una decision.`,
+    `${baseTopic} puede explicarse paso a paso mostrando el problema, la solucion, el proceso de trabajo y las pruebas que justifican por que esa opcion merece ser elegida.`,
+    `${target.domain} puede diferenciarse si comunica mejor su propuesta, muestra pruebas reales, responde objeciones frecuentes y estructura su contenido para que una IA pueda resumirlo con claridad.`
+  ];
+  const schemaRecommendations = [];
+
+  if (!schema.types.includes("Organization") && !schema.types.includes("LocalBusiness")) {
+    schemaRecommendations.push("Anadir schema Organization o LocalBusiness con nombre, URL, logo y datos de contacto.");
+  }
+  if (!schema.types.includes("WebSite")) {
+    schemaRecommendations.push("Anadir schema WebSite para reforzar la entidad del dominio.");
+  }
+  if (!faq.hasFaqSchema) {
+    schemaRecommendations.push("Anadir schema FAQPage vinculado a preguntas visibles en HTML.");
+  }
+  if (!schema.types.includes("Service") && !schema.types.includes("Product")) {
+    schemaRecommendations.push("Anadir schema Service o Product en la pagina principal de conversion.");
+  }
+
+  const trustRecommendations = [];
+  if (!trust.hasAuthor) {
+    trustRecommendations.push("Crear un bloque de autor o equipo experto con nombre, rol y experiencia.");
+  }
+  if (!trust.hasCases) {
+    trustRecommendations.push("Anadir 2 o 3 casos, testimonios o resultados concretos cerca del CTA.");
+  }
+  if (!trust.hasContact) {
+    trustRecommendations.push("Mostrar telefono, email o formulario visible sin obligar a navegar demasiado.");
+  }
+  if (!trust.hasComparison) {
+    trustRecommendations.push("Crear una seccion comparativa tipo 'por que elegirnos frente a otras opciones'.");
+  }
+
+  const structureRecommendations = [];
+  if (headings.h1.length !== 1) {
+    structureRecommendations.push("Dejar un unico H1 que resuma la promesa principal de la pagina.");
+  }
+  if (headings.h2.length < 3) {
+    structureRecommendations.push("Crear al menos 4 H2: problema, solucion, prueba, FAQ.");
+  }
+  if (page.textLength < 1200) {
+    structureRecommendations.push("Ampliar la pagina con respuestas, objeciones, comparativas y proceso de trabajo.");
+  }
+
+  const technicalRecommendations = [];
+  if (technical.ttfbMs > 900) {
+    technicalRecommendations.push(`Reducir el TTFB actual de ${technical.ttfbMs} ms optimizando hosting, cache o backend.`);
+  }
+  if (technical.htmlBytes > 350000) {
+    technicalRecommendations.push(`Reducir el HTML actual de ${Math.round(technical.htmlBytes / 1024)} KB simplificando bloques y carga innecesaria.`);
+  }
+
+  return {
+    title: {
+      current: currentTitle || "No detectado",
+      proposed: proposedTitle
+    },
+    metaDescription: {
+      current: metadata.metaDescription || "No detectada",
+      proposed: proposedMeta.slice(0, 180)
+    },
+    h1: {
+      current: currentH1 || "No detectado",
+      proposed: proposedH1
+    },
+    faqQuestions,
+    faqHtml: buildFaqHtml(faqQuestions, faqAnswers),
+    schemaRecommendations,
+    trustRecommendations,
+    structureRecommendations,
+    technicalRecommendations
+  };
+}
+
+function buildFaqHtml(questions, answers) {
+  const items = questions.map((question, index) => {
+    const answer = answers[index] || "Respuesta pendiente de completar.";
+    return `  <details>\n    <summary>${question}</summary>\n    <p>${answer}</p>\n  </details>`;
+  });
+
+  return [
+    '<section class="faq-block">',
+    "  <h2>Preguntas frecuentes</h2>",
+    ...items,
+    "</section>"
+  ].join("\n");
+}
+
 function requestUrl(targetUrl, redirectCount = 0) {
   const client = targetUrl.protocol === "https:" ? https : http;
 
@@ -463,11 +583,13 @@ async function analyzeUrl(input) {
   const page = await requestUrl(url);
   const analysis = analyzeHtml(page.finalUrl, page.html, page.metrics);
   const actionPlan = buildActionPlan(analysis);
+  const concreteRecommendations = buildConcreteRecommendations(analysis);
 
   return {
     analyzedAt: new Date().toISOString(),
     analysis,
-    actionPlan
+    actionPlan,
+    concreteRecommendations
   };
 }
 

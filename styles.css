@@ -1,6 +1,6 @@
 :root {
-  --bg: #f8f4ec;
-  --bg-strong: #f1e6d3;
+  --bg: #edf7ef;
+  --bg-strong: #dbeedc;
   --surface: rgba(255, 250, 241, 0.8);
   --surface-strong: #fffaf1;
   --text: #1c1a16;
@@ -30,9 +30,9 @@ body {
   font-family: "Manrope", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(215, 109, 63, 0.18), transparent 28%),
-    radial-gradient(circle at right 10% top 20%, rgba(29, 122, 114, 0.14), transparent 24%),
-    linear-gradient(180deg, #fbf7ef 0%, #f8f4ec 45%, #f5efe4 100%);
+    radial-gradient(circle at top left, rgba(128, 185, 135, 0.22), transparent 28%),
+    radial-gradient(circle at right 10% top 20%, rgba(29, 122, 114, 0.12), transparent 24%),
+    linear-gradient(180deg, #f5fcf5 0%, #edf7ef 45%, #e3f2e5 100%);
 }
 
 body::before {
@@ -62,7 +62,7 @@ body::before {
   position: sticky;
   top: 0;
   backdrop-filter: blur(14px);
-  background: rgba(248, 244, 236, 0.72);
+  background: rgba(237, 247, 239, 0.78);
   z-index: 10;
 }
 
@@ -330,13 +330,6 @@ h1 span {
   font-size: clamp(2rem, 4vw, 3.5rem);
 }
 
-.problem-grid,
-.offer-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
 .info-card,
 .offer-card,
 .step-card {
@@ -352,6 +345,10 @@ h1 span {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.steps-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .step-card span {
@@ -533,6 +530,36 @@ input[type="range"] {
   gap: 18px;
 }
 
+.concrete-grid,
+.ai-output-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ai-output-grid {
+  margin-top: 24px;
+}
+
+.ai-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(244, 210, 178, 0.34));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow);
+}
+
+.ai-current,
+.ai-proposed {
+  margin: 10px 0 0;
+  line-height: 1.7;
+}
+
+.ai-proposed {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
 .metrics-grid {
   margin-top: 20px;
   display: grid;
@@ -579,6 +606,21 @@ input[type="range"] {
   padding-left: 20px;
   display: grid;
   gap: 8px;
+}
+
+.faq-code-card {
+  grid-column: span 2;
+}
+
+.code-block {
+  margin: 16px 0 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: #201d18;
+  color: #f6efe4;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  line-height: 1.6;
 }
 
 .offer-grid {
@@ -628,16 +670,21 @@ input[type="range"] {
 @media (max-width: 960px) {
   .site-header,
   .hero,
-  .problem-grid,
   .steps,
   .diagnostic-layout,
-  .offer-grid,
   .contact-card,
   .proof-strip,
   .plan-grid,
-  .metrics-grid {
+  .metrics-grid,
+  .concrete-grid,
+  .ai-output-grid,
+  .steps-compact {
     grid-template-columns: 1fr;
     flex-direction: column;
+  }
+
+  .faq-code-card {
+    grid-column: span 1;
   }
 
   .site-header {

@@ -14,6 +14,17 @@ const categoryNodes = {
   trust: document.getElementById("score-trust"),
   speed: document.getElementById("score-speed")
 };
+const currentTitleNode = document.getElementById("current-title");
+const proposedTitleNode = document.getElementById("proposed-title");
+const currentMetaNode = document.getElementById("current-meta");
+const proposedMetaNode = document.getElementById("proposed-meta");
+const currentH1Node = document.getElementById("current-h1");
+const proposedH1Node = document.getElementById("proposed-h1");
+const faqSuggestionsNode = document.getElementById("faq-suggestions");
+const faqHtmlOutputNode = document.getElementById("faq-html-output");
+const schemaSuggestionsNode = document.getElementById("schema-suggestions");
+const trustSuggestionsNode = document.getElementById("trust-suggestions");
+const structureSuggestionsNode = document.getElementById("structure-suggestions");
 
 function getDomainFromInput(url) {
   try {
@@ -51,6 +62,42 @@ function setCategoryScores(scores) {
   categoryNodes.schema.textContent = scores.schema;
   categoryNodes.trust.textContent = scores.trust;
   categoryNodes.speed.textContent = scores.speed;
+}
+
+function renderSuggestionList(node, items, fallback) {
+  const safeItems = items && items.length ? items : [fallback];
+  node.innerHTML = safeItems.map((item) => `<li>${item}</li>`).join("");
+}
+
+function renderConcreteRecommendations(data) {
+  currentTitleNode.textContent = `Actual: ${data.title.current}`;
+  proposedTitleNode.textContent = `Propuesta: ${data.title.proposed}`;
+  currentMetaNode.textContent = `Actual: ${data.metaDescription.current}`;
+  proposedMetaNode.textContent = `Propuesta: ${data.metaDescription.proposed}`;
+  currentH1Node.textContent = `Actual: ${data.h1.current}`;
+  proposedH1Node.textContent = `Propuesta: ${data.h1.proposed}`;
+
+  renderSuggestionList(
+    faqSuggestionsNode,
+    data.faqQuestions,
+    "No hay preguntas sugeridas por ahora."
+  );
+  faqHtmlOutputNode.textContent = data.faqHtml || "<section class=\"faq-block\"></section>";
+  renderSuggestionList(
+    schemaSuggestionsNode,
+    data.schemaRecommendations,
+    "La base de schema ya es razonable."
+  );
+  renderSuggestionList(
+    trustSuggestionsNode,
+    data.trustRecommendations,
+    "Las senales de confianza detectadas ya son utiles."
+  );
+  renderSuggestionList(
+    structureSuggestionsNode,
+    [...data.structureRecommendations, ...data.technicalRecommendations],
+    "La estructura actual no necesita grandes cambios."
+  );
 }
 
 function setLoadingState(isLoading, domain) {
@@ -92,7 +139,7 @@ async function handleSubmit(event) {
 
   try {
     const result = await analyzeSite(url);
-    const { analysis, actionPlan } = result;
+    const { analysis, actionPlan, concreteRecommendations } = result;
 
     scoreNode.textContent = analysis.scores.average;
     heroScoreNode.textContent = analysis.scores.average;
@@ -102,6 +149,7 @@ async function handleSubmit(event) {
     renderQuickWins(actionPlan.quickWins);
     renderPlan(actionPlan.phases);
     setCategoryScores(analysis.scores);
+    renderConcreteRecommendations(concreteRecommendations);
     formStatusNode.textContent = "Diagnostico completado.";
     document.getElementById("action-plan").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
@@ -121,6 +169,17 @@ setCategoryScores({
   schema: "--",
   trust: "--",
   speed: "--"
+});
+renderConcreteRecommendations({
+  title: { current: "--", proposed: "--" },
+  metaDescription: { current: "--", proposed: "--" },
+  h1: { current: "--", proposed: "--" },
+  faqQuestions: [],
+  faqHtml: "",
+  schemaRecommendations: [],
+  trustRecommendations: [],
+  structureRecommendations: [],
+  technicalRecommendations: []
 });
 
 const revealNodes = document.querySelectorAll(

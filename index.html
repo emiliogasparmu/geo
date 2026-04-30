@@ -36,22 +36,22 @@
           <div class="hero-copy">
             <p class="eyebrow">GEO para buscadores de IA</p>
             <h1>
-              Haz que tu web no solo posicione en Google:
-              <span>haz que la citen las IAs.</span>
+              Introduce una URL y la IA te dice
+              <span>que cambiar para aparecer en buscadores con IA.</span>
             </h1>
             <p class="hero-text">
-              Disenamos paginas preparadas para que ChatGPT, Gemini, Claude o
-              Perplexity entiendan mejor tu negocio, extraigan respuestas utiles
-              y te muestren en busquedas conversacionales.
+              Analiza title, meta description, headings, schema, FAQ, confianza
+              y velocidad. Despues genera un plan con cambios concretos para
+              ejecutar.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#diagnostico">Ver mi score GEO</a>
-              <a class="button button-secondary" href="#como-funciona">Como funciona</a>
+              <a class="button button-primary" href="#diagnostico">Analizar una web</a>
+              <a class="button button-secondary" href="#como-funciona">Ver metodo</a>
             </div>
             <ul class="hero-points">
-              <li>Contenido estructurado para IA</li>
-              <li>Autoridad semantica y entidades</li>
-              <li>Arquitectura lista para respuestas generativas</li>
+              <li>Analisis real de la URL</li>
+              <li>Recomendaciones generadas por IA</li>
+              <li>Plan accionable por bloques</li>
             </ul>
           </div>
 
@@ -84,86 +84,47 @@
 
         <section class="proof-strip" aria-label="Beneficios GEO">
           <div>
-            <strong>SEO clasico</strong>
-            <span>te posiciona en enlaces</span>
+            <strong>Diagnostica</strong>
+            <span>la estructura real de la pagina</span>
           </div>
           <div>
-            <strong>GEO</strong>
-            <span>te convierte en respuesta</span>
+            <strong>Prioriza</strong>
+            <span>lo que mas impacta en IA Search</span>
           </div>
           <div>
-            <strong>IA Search</strong>
-            <span>premia claridad, contexto y confianza</span>
-          </div>
-        </section>
-
-        <section class="section problem-section">
-          <div class="section-heading">
-            <p class="eyebrow">El cambio</p>
-            <h2>La pelea ya no es solo por el clic. Ahora es por ser citado.</h2>
-          </div>
-          <div class="problem-grid">
-            <article class="info-card">
-              <h3>Antes</h3>
-              <p>
-                Bastaba con atacar keywords y optimizar titles. La batalla era
-                aparecer arriba en la SERP.
-              </p>
-            </article>
-            <article class="info-card accent-card">
-              <h3>Ahora</h3>
-              <p>
-                Las IAs sintetizan respuestas. Si tu web no es facil de
-                interpretar, resumir y confiar, ni siquiera entraras en la
-                conversacion.
-              </p>
-            </article>
-            <article class="info-card">
-              <h3>Objetivo GEO</h3>
-              <p>
-                Crear contenido, estructura y senales que ayuden a los modelos a
-                entender que tu marca merece ser fuente y recomendacion.
-              </p>
-            </article>
+            <strong>Ejecuta</strong>
+            <span>cambios concretos propuestos por IA</span>
           </div>
         </section>
 
         <section class="section" id="como-funciona">
           <div class="section-heading">
             <p class="eyebrow">Metodo</p>
-            <h2>Como ayudamos a una web a aparecer en busquedas de IA</h2>
+            <h2>Que hace la IA con tu web</h2>
           </div>
-          <div class="steps">
+          <div class="steps steps-compact">
             <article class="step-card">
               <span>01</span>
-              <h3>Mapeo de preguntas reales</h3>
+              <h3>Lee la pagina</h3>
               <p>
-                Detectamos como pregunta el usuario a una IA y transformamos la
-                web en respuestas claras, comparables y citables.
+                Extrae metadatos, headings, schema, FAQ y senales basicas de
+                confianza y rendimiento.
               </p>
             </article>
             <article class="step-card">
               <span>02</span>
-              <h3>Estructura semantica</h3>
+              <h3>Evalua GEO</h3>
               <p>
-                Mejoramos headings, bloques FAQ, tablas, glosarios, autorias y
-                schema para que los modelos entiendan mejor el contexto.
+                Calcula un score por bloques: metadata, estructura, schema,
+                confianza y velocidad.
               </p>
             </article>
             <article class="step-card">
               <span>03</span>
-              <h3>Pruebas en motores IA</h3>
+              <h3>Propone cambios</h3>
               <p>
-                Revisamos si tu marca aparece, como aparece y que piezas de
-                contenido tienen mas opciones de ser citadas en respuestas.
-              </p>
-            </article>
-            <article class="step-card">
-              <span>04</span>
-              <h3>Iteracion orientada a visibilidad</h3>
-              <p>
-                Refinamos contenido y paginas clave para ganar presencia en
-                busquedas generativas sin abandonar el SEO tradicional.
+                Devuelve mejoras concretas sobre title, H1, FAQ, schema y
+                bloques de confianza.
               </p>
             </article>
           </div>
@@ -266,10 +227,28 @@
             </aside>
           </div>
 
+          <div class="ai-output-grid">
+            <article class="ai-card">
+              <p class="priority-title">Title propuesto por IA</p>
+              <p class="ai-current" id="current-title">Actual: --</p>
+              <p class="ai-proposed" id="proposed-title">Propuesta: --</p>
+            </article>
+            <article class="ai-card">
+              <p class="priority-title">Meta description propuesta</p>
+              <p class="ai-current" id="current-meta">Actual: --</p>
+              <p class="ai-proposed" id="proposed-meta">Propuesta: --</p>
+            </article>
+            <article class="ai-card">
+              <p class="priority-title">H1 propuesto por IA</p>
+              <p class="ai-current" id="current-h1">Actual: --</p>
+              <p class="ai-proposed" id="proposed-h1">Propuesta: --</p>
+            </article>
+          </div>
+
           <div class="action-plan" id="action-plan">
             <div class="section-heading action-plan-heading">
               <p class="eyebrow">Plan de accion</p>
-              <h2>Como hacerlo paso a paso</h2>
+              <h2>Cambios concretos a realizar</h2>
             </div>
             <div class="plan-grid" id="plan-grid">
               <article class="plan-card">
@@ -278,43 +257,38 @@
                 <p>Introduce una web y genera el plan para ver aqui las acciones priorizadas.</p>
               </article>
             </div>
-          </div>
-        </section>
-
-        <section class="section offer-section">
-          <div class="section-heading">
-            <p class="eyebrow">Que incluiria tu servicio</p>
-            <h2>Una oferta clara para vender GEO como servicio especializado</h2>
-          </div>
-          <div class="offer-grid">
-            <article class="offer-card">
-              <h3>Auditoria GEO</h3>
-              <p>
-                Analisis de contenido, arquitectura, schema, entidad de marca y
-                capacidad de ser citado por motores IA.
-              </p>
-            </article>
-            <article class="offer-card">
-              <h3>Rediseno de paginas clave</h3>
-              <p>
-                Reescritura de home, servicios, categorias y articulos para
-                responder mejor a preguntas reales.
-              </p>
-            </article>
-            <article class="offer-card">
-              <h3>Plan editorial para IA Search</h3>
-              <p>
-                Calendario de piezas con comparativas, definiciones, objeciones,
-                casos y contenidos citables.
-              </p>
-            </article>
-            <article class="offer-card">
-              <h3>Seguimiento y mejora</h3>
-              <p>
-                Medicion de presencia en prompts, menciones, citas y visibilidad
-                comparativa frente a competidores.
-              </p>
-            </article>
+            <div class="concrete-grid">
+              <article class="plan-card">
+                <p class="plan-phase">FAQ sugeridas</p>
+                <ul id="faq-suggestions">
+                  <li>La IA mostrara aqui preguntas recomendadas para tu pagina.</li>
+                </ul>
+              </article>
+              <article class="plan-card faq-code-card">
+                <p class="plan-phase">FAQ HTML lista para pegar</p>
+                <pre class="code-block"><code id="faq-html-output">&lt;section class="faq-block"&gt;
+  &lt;h2&gt;Preguntas frecuentes&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+              </article>
+              <article class="plan-card">
+                <p class="plan-phase">Schema a implementar</p>
+                <ul id="schema-suggestions">
+                  <li>La IA mostrara aqui los schemas prioritarios.</li>
+                </ul>
+              </article>
+              <article class="plan-card">
+                <p class="plan-phase">Bloques de confianza</p>
+                <ul id="trust-suggestions">
+                  <li>La IA mostrara aqui que pruebas y bloques faltan.</li>
+                </ul>
+              </article>
+              <article class="plan-card">
+                <p class="plan-phase">Cambios estructurales</p>
+                <ul id="structure-suggestions">
+                  <li>La IA mostrara aqui mejoras de contenido y estructura.</li>
+                </ul>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -354,15 +328,15 @@
         <section class="section contact-section" id="contacto">
           <div class="contact-card">
             <div>
-              <p class="eyebrow">CTA final</p>
-              <h2>Convierte tu web en una fuente valida para buscadores con IA</h2>
+              <p class="eyebrow">Siguiente paso</p>
+              <h2>Usa este diagnostico para ejecutar cambios reales en tu web</h2>
               <p>
-                Si quieres, el siguiente paso puede ser convertir esta landing en
-                una web real con formulario, casos, blog y captacion de leads.
+                Si quieres, el siguiente nivel es ampliar el analisis a varias
+                URLs, sitemap, robots y enlazado interno.
               </p>
             </div>
             <a class="button button-primary" href="mailto:hola@geoai-studio.com">
-              Solicitar auditoria GEO
+              Pedir version avanzada
             </a>
           </div>
         </section>
